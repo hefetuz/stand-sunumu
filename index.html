@@ -59,7 +59,7 @@ input:checked+span{background:#21242a}
 <main>
   <header><h1>Çift taraflı QR ve NFC standı</h1><p>Ziraat Bankası · VakıfBank</p></header>
   <div id="stage" tabindex="0" role="region" aria-label="3D stand. Döndürmek için sürükleyin veya sağ ve sol ok tuşlarını kullanın.">
-    <picture id="poster"><source media="(min-aspect-ratio: 1/1)" srcset="wide.webp"><img fetchpriority="high" alt="Ziraat Bankası ve VakıfBank için çift taraflı stand" src="tall.webp"></picture>
+    <picture id="poster"><source media="(min-aspect-ratio: 1/1)" srcset="wide-branded-dark.webp"><img fetchpriority="high" alt="Ziraat Bankası ve VakıfBank için çift taraflı stand" src="tall-branded-dark.webp"></picture>
     <p id="status" role="status" hidden></p>
   </div>
   <footer>
@@ -102,10 +102,22 @@ THE SOFTWARE.
 <script>
 const preview = document.querySelector('#poster img');
 preview.decode().then(() => performance.mark('poster-ready')).catch(() => {});
+function updatePreview() {
+  const poster = document.getElementById('poster');
+  if (!poster) return;
+  const brand = document.querySelector('input[name=brand]:checked').value;
+  const mode = document.querySelector('input[name=mode]:checked').value;
+  const suffix = '-' + brand + '-' + mode + '.webp';
+  poster.querySelector('source').srcset = 'wide' + suffix;
+  preview.src = 'tall' + suffix;
+}
+if (location.protocol !== 'file:') document.querySelector('.options').addEventListener('change', updatePreview);
 function presentationError() {
   document.getElementById('hint').textContent = '3D görünüm yüklenemedi. Sayfayı yenileyin.';
 }
 </script>
-<script defer src="viewer-0f77bd672ad9.js" onerror="presentationError()"></script>
+<script defer src="engine-9feb35c1b565.js" onerror="presentationError()"></script>
+<script defer src="geometry-a1d2826a9be4.js" onerror="presentationError()"></script>
+<script defer src="textures-a7db5a3eb3c2.js" onerror="presentationError()"></script>
 </body>
 </html>
