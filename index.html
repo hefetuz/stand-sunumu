@@ -67,6 +67,7 @@ input:checked+span{background:#21242a}
     <div class="options">
     <div class="modes branding" role="radiogroup" aria-label="Üst logo">
       <label><input name="brand" type="radio" value="branded" checked><span>Logolu</span></label>
+      <label><input name="brand" type="radio" value="gold"><span>Altın</span></label>
       <label><input name="brand" type="radio" value="plain"><span>Logosuz</span></label>
     </div>
     <div class="modes" role="radiogroup" aria-label="Ürün rengi">
@@ -107,7 +108,7 @@ function updatePreview() {
   if (!poster) return;
   const brand = document.querySelector('input[name=brand]:checked').value;
   const mode = document.querySelector('input[name=mode]:checked').value;
-  const suffix = '-' + brand + '-' + mode + '.webp';
+  const suffix = '-' + (brand === 'gold' ? 'branded' : brand) + '-' + mode + '.webp';
   poster.querySelector('source').srcset = 'wide' + suffix;
   preview.src = 'tall' + suffix;
 }
@@ -118,6 +119,6 @@ function presentationError() {
 </script>
 <script defer src="engine-9feb35c1b565.js" onerror="presentationError()"></script>
 <script defer src="geometry-a1d2826a9be4.js" onerror="presentationError()"></script>
-<script defer src="textures-c237b3662fc5.js" onerror="presentationError()"></script>
+<script defer src="textures-e07f64cc8bd8.js" onerror="presentationError()"></script>
 </body>
 </html>
